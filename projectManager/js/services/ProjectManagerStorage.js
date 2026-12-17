@@ -19,7 +19,8 @@ const ProjectManagerStorage = (() => {
 				nof: Boolean(value?.options?.nof),
 				priority: Boolean(value?.options?.priority),
 				names: value?.options?.names !== false,
-				infoVisible: value?.options?.infoVisible !== false
+				infoVisible: value?.options?.infoVisible !== false,
+				countersVisible: value?.options?.countersVisible !== false
 			},
 			statuses
 		};

@@ -8,6 +8,9 @@ class ProjectManagerPage extends Component {
 		super(options);
 		this._infoSection = null;
 		this._infoVisibilityToggle = null;
+		this._countersSection = null;
+		this._countersVisibilityToggle = null;
+		this._counterValueElements = {};
 		this._expertToggle = null;
 		this._nofToggle = null;
 		this._priorityToggle = null;
@@ -61,6 +64,29 @@ class ProjectManagerPage extends Component {
 			if (body) body.innerHTML = this._renderInfoContent();
 		});
 		this.element.appendChild(this._infoSection);
+
+		// Counters section (collapsible)
+		this._countersSection = this._renderSection('projectmanager.section.counters', this._renderCountersVisibilityToggle());
+		this._countersPanel = this.createElement('div', { className: 'project-counters-panel' });
+		[
+			['pool', 'projectmanager.counters.pool'],
+			['nexus', 'projectmanager.counters.nexus'],
+			['done', 'projectmanager.counters.done'],
+			['discarded', 'projectmanager.counters.discarded']
+		].forEach(([key, labelKey]) => {
+			const cell = this.createElement('div', { className: 'project-counter-cell' });
+			const value = this.createElement('span', { className: 'project-counter-value' }, '0');
+			const label = this.createElement('span', {
+				className: 'project-counter-label',
+				'data-i18n': labelKey
+			}, I18n.t(labelKey));
+			cell.appendChild(value);
+			cell.appendChild(label);
+			this._countersPanel.appendChild(cell);
+			this._counterValueElements[key] = value;
+		});
+		this._countersSection.appendChild(this._countersPanel);
+		this.element.appendChild(this._countersSection);
 
 		// Details section
 		const detailsSection = this._renderSection('projectmanager.section.details', [
@@ -171,6 +197,7 @@ class ProjectManagerPage extends Component {
 			slot._finishButton.disabled = !slot._activeCard;
 		});
 		this._animateReorder(previous);
+		this._updateCounters();
 	}
 
 	_finishActiveProject(completedCard) {
@@ -249,6 +276,18 @@ class ProjectManagerPage extends Component {
 				}, { once: true });
 			});
 		});
+	}
+
+	_updateCounters() {
+		if (!this._cards) return;
+		const pool = this._cards.filter(card => !card.getStatus()).length;
+		const nexus = this._cards.filter(card => card.isCore()).length;
+		const done = this._cards.filter(card => card.getStatus() === 'done').length;
+		const discarded = this._cards.filter(card => card.getStatus() === 'bin').length;
+		if (this._counterValueElements.pool) this._counterValueElements.pool.textContent = pool;
+		if (this._counterValueElements.nexus) this._counterValueElements.nexus.textContent = nexus;
+		if (this._counterValueElements.done) this._counterValueElements.done.textContent = done;
+		if (this._counterValueElements.discarded) this._counterValueElements.discarded.textContent = discarded;
 	}
 
 	_renderSection(titleKey, headerButtons = null) {
@@ -375,6 +414,24 @@ class ProjectManagerPage extends Component {
 		return this._infoVisibilityToggle.render();
 	}
 
+	_renderCountersVisibilityToggle() {
+		if (!this._countersVisibilityToggle) {
+			this._countersVisibilityToggle = new ToggleButton({
+				id: 'project-counters-visibility-btn',
+				className: 'section-visibility-btn',
+				icon: getResourceURL('pictures/ui/visibility.png'),
+				alt: '',
+				activeColor: 'blue',
+				initialState: this._savedState.options.countersVisible,
+				onToggle: (isVisible) => {
+					this._countersSection?.classList.toggle('panel-section--collapsed', !isVisible);
+					this._saveState();
+				}
+			});
+		}
+		return this._countersVisibilityToggle.render();
+	}
+
 	onMount() {
 		const scrollRoot = this.element.closest('.panel-content');
 		if (!scrollRoot || typeof IntersectionObserver === 'undefined') {
@@ -430,6 +487,7 @@ class ProjectManagerPage extends Component {
 		this.element.classList.toggle('project-expert-active', this._savedState.options.expert);
 		this.element.classList.toggle('project-names-active', this._savedState.options.names);
 		this._infoSection.classList.toggle('panel-section--collapsed', !this._savedState.options.infoVisible);
+		this._countersSection.classList.toggle('panel-section--collapsed', !this._savedState.options.countersVisible);
 		this._cards.forEach(card => {
 			card.setNofMode(this._savedState.options.nof);
 			card.setPriorityMode(this._savedState.options.priority);
@@ -448,7 +506,8 @@ class ProjectManagerPage extends Component {
 				nof: this._nofToggle?.getActive() || false,
 				priority: this._priorityToggle?.getActive() || false,
 				names: this._namesToggle?.getActive() || false,
-				infoVisible: this._infoVisibilityToggle?.getActive() !== false
+				infoVisible: this._infoVisibilityToggle?.getActive() !== false,
+				countersVisible: this._countersVisibilityToggle?.getActive() !== false
 			},
 			statuses
 		});
