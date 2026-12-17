@@ -15,17 +15,13 @@ npm test      # run the Jest test suite
 Supports `https://emush.eternaltwin.org/game*` and `http://localhost/*`.
 
 Todo:
+- Counters for the projects (how many done, how many remaining, advices for MAJ...)
+- Remove the kitchen
+- Do something to see the names ?
+- Stuff to only display remaining ?
+- Investigate the bug on losing data for projects
+- Exporter un résumé des projets
+- Bug sur l'import de planète
 
 Done since last update:
-- Improved the expert mode of the crew manager to have global modificators.
-- Added a new day button
-- Added a new death button
-- Added the Project module.
-- Crew manager: Changed the starting PMO count to 6 instead of 14.
-- Fixed the extension not loading proprely in some cases
-- Fixed the crew manager import that wasn't importing mush skills.
-- Fixing the import button on message going to the wrong place.
-- Allow to reorder pannels.
-- Hiding a module also hide the related import buttons.
-- Fixed the tab not closing proprely 
-- Improve the modal to select musk skills, grouping them like the wiki does
+- Improved the way the extension saves things, to avoid bugs where data is lost.

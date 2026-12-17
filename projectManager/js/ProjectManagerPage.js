@@ -15,6 +15,7 @@ class ProjectManagerPage extends Component {
 		this._stuckObserver = null;
 		this._savedState = ProjectManagerStorage.load();
 		this._restoringState = false;
+		this._bulkUpdating = false;
 	}
 
 	render() {
@@ -73,6 +74,7 @@ class ProjectManagerPage extends Component {
 				canActivateCore: () => this._cards.filter(card => card.isCore()).length < 3,
 				onCoreSelectionChange: () => this._updateCoreAvailability(),
 				onStatusChange: () => {
+					if (this._restoringState || this._bulkUpdating) return;
 					this._reorderCards();
 					this._saveState();
 				}
@@ -112,10 +114,14 @@ class ProjectManagerPage extends Component {
 
 	replaceActiveProjects(projectNames) {
 		const selectedNames = new Set(projectNames);
+		this._bulkUpdating = true;
 		this._cards.filter(card => card.isCore()).forEach(card => card.setStatus(null));
 		this._cards
 			.filter(card => selectedNames.has(card.project.name))
 			.forEach(card => card.setStatus('core'));
+		this._bulkUpdating = false;
+		this._reorderCards();
+		this._saveState();
 	}
 
 	focusActiveProjects() {
@@ -146,7 +152,7 @@ class ProjectManagerPage extends Component {
 			slot._activeCard = null;
 		});
 		this._cards.forEach(card => {
-			if (card.isCore()) {
+			if (card.isCore() && activeSlotIndex < this._activeSlots.length) {
 				const slot = this._activeSlots[activeSlotIndex++];
 				slot._activeCard = card;
 				slot.insertBefore(card.element, slot._finishButton);
@@ -163,9 +169,13 @@ class ProjectManagerPage extends Component {
 
 	_finishActiveProject(completedCard) {
 		const activeCards = this._cards.filter(card => card.isCore());
+		this._bulkUpdating = true;
 		activeCards.forEach(card => {
 			card.setStatus(card === completedCard ? 'done' : 'bin');
 		});
+		this._bulkUpdating = false;
+		this._reorderCards();
+		this._saveState();
 	}
 
 	_renderEmptyActiveSlot() {
@@ -381,7 +391,11 @@ class ProjectManagerPage extends Component {
 	}
 
 	_resetProjects() {
+		this._bulkUpdating = true;
 		this._cards.forEach(card => card.setStatus(null));
+		this._bulkUpdating = false;
+		this._reorderCards();
+		this._saveState();
 	}
 
 	_restoreStatuses() {
