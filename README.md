@@ -16,12 +16,12 @@ Supports `https://emush.eternaltwin.org/game*` and `http://localhost/*`.
 
 Todo:
 - Counters for the projects (how many done, how many remaining, advices for MAJ...)
-- Remove the kitchen
-- Do something to see the names ?
-- Stuff to only display remaining ?
-- Investigate the bug on losing data for projects
 - Exporter un résumé des projets
-- Bug sur l'import de planète
+- Boutton pour la remise de la comm
+- MAJ la version de compatibilité avec le jeu
 
 Done since last update:
 - Improved the way the extension saves things, to avoid bugs where data is lost.
+- Removed the kitchen project (no longer in the game).
+- Fixed the planetary import failing on the Crystalite sector (wrong spelling in English/French).
+- Added an option to display projects' names

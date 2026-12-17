@@ -11,6 +11,7 @@ class ProjectManagerPage extends Component {
 		this._expertToggle = null;
 		this._nofToggle = null;
 		this._priorityToggle = null;
+		this._namesToggle = null;
 		this._sentinels = [];
 		this._stuckObserver = null;
 		this._savedState = ProjectManagerStorage.load();
@@ -65,6 +66,7 @@ class ProjectManagerPage extends Component {
 		const detailsSection = this._renderSection('projectmanager.section.details', [
 			this._renderNofToggle(),
 			this._renderPriorityToggle(),
+			this._renderNamesToggle(),
 			this._renderExpertToggle()
 		]);
 		this._cards = ProjectData
@@ -101,6 +103,10 @@ class ProjectManagerPage extends Component {
 		detailsSection.appendChild(this._detailsList);
 		this.element.appendChild(detailsSection);
 		this._restoreStatuses();
+
+		ProjectNameService.loadDisplayNamesByInternal().then(namesByInternal => {
+			this._cards.forEach(card => card.setDisplayNames(namesByInternal.get(card.project.name)));
+		});
 
 		this.element.appendChild(this._renderResetButton());
 
@@ -333,6 +339,24 @@ class ProjectManagerPage extends Component {
 		return this._priorityToggle.render();
 	}
 
+	_renderNamesToggle() {
+		if (!this._namesToggle) {
+			this._namesToggle = new ToggleButton({
+				id: 'project-names-toggle-btn',
+				className: 'diplomacy-toggle-btn',
+				icon: getResourceURL('pictures/ui/book.png'),
+				alt: '',
+				activeColor: 'blue',
+				initialState: this._savedState.options.names,
+				onToggle: (isActive) => {
+					this.element?.classList.toggle('project-names-active', isActive);
+					this._saveState();
+				}
+			});
+		}
+		return this._namesToggle.render();
+	}
+
 	_renderInfoVisibilityToggle() {
 		if (!this._infoVisibilityToggle) {
 			this._infoVisibilityToggle = new ToggleButton({
@@ -404,6 +428,7 @@ class ProjectManagerPage extends Component {
 		this._restoringState = false;
 		this._reorderCards();
 		this.element.classList.toggle('project-expert-active', this._savedState.options.expert);
+		this.element.classList.toggle('project-names-active', this._savedState.options.names);
 		this._infoSection.classList.toggle('panel-section--collapsed', !this._savedState.options.infoVisible);
 		this._cards.forEach(card => {
 			card.setNofMode(this._savedState.options.nof);
@@ -422,6 +447,7 @@ class ProjectManagerPage extends Component {
 				expert: this._expertToggle?.getActive() || false,
 				nof: this._nofToggle?.getActive() || false,
 				priority: this._priorityToggle?.getActive() || false,
+				names: this._namesToggle?.getActive() || false,
 				infoVisible: this._infoVisibilityToggle?.getActive() !== false
 			},
 			statuses

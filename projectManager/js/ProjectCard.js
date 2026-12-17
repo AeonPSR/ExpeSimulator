@@ -15,6 +15,8 @@ class ProjectCard extends Component {
 		this._status = null;
 		this._nof = false;
 		this._priority = false;
+		this._displayNames = null;
+		this._nameText = null;
 		this._onStatusChange = options.onStatusChange || null;
 		this._onCoreSelectionChange = options.onCoreSelectionChange || null;
 		this._canActivateCore = options.canActivateCore || (() => true);
@@ -54,10 +56,16 @@ class ProjectCard extends Component {
 		this.element = card;
 		card.append(...this._renderStateButtons());
 		card.appendChild(this._renderImage());
+		card.appendChild(this._renderNameRow());
 		card.appendChild(this._renderSkills());
 		card.appendChild(this._renderEfficiency());
 		card.appendChild(this._renderAP());
 		return card;
+	}
+
+	setDisplayNames(names) {
+		this._displayNames = names || null;
+		this._updateNameText();
 	}
 
 	// ── Sections ─────────────────────────────────────────────
@@ -118,6 +126,19 @@ class ProjectCard extends Component {
 			}));
 		}
 		return wrapper;
+	}
+
+	_renderNameRow() {
+		const row = this.createElement('div', { className: 'project-card-aeon-row project-card-aeon-name' });
+		this._nameText = this.createElement('span', { className: 'project-card-aeon-name-text' }, '');
+		row.appendChild(this._nameText);
+		this.addEventListener(document, 'i18n:change', () => this._updateNameText());
+		return row;
+	}
+
+	_updateNameText() {
+		if (!this._nameText) return;
+		this._nameText.textContent = this._displayNames?.[I18n.locale] || '';
 	}
 
 	_renderSkills() {

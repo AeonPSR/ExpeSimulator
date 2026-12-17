@@ -10,11 +10,11 @@
  */
 
 const SECTOR_NAMES_EN = [
-	'Landing', 'Hydrocarbon Deposits', 'Oxygen', 'Insects', 'Mankarogs', 'MIA', 'Predators', 'Ruminants', 'Intelligent Life', 'Cristalite', 'Desert', 'Shipwreck', 'Forest', 'Orchard', 'Caverns', 'Swamps', 'Mountains', 'Oceanic', 'Ruins', 'Siesmic Activity', 'Low Temperatures', 'High Temperatures', 'Strong Winds', 'Volcanoes', '???'
+	'Landing', 'Hydrocarbon Deposits', 'Oxygen', 'Insects', 'Mankarogs', 'MIA', 'Predators', 'Ruminants', 'Intelligent Life', 'Crystalite', 'Desert', 'Shipwreck', 'Forest', 'Orchard', 'Caverns', 'Swamps', 'Mountains', 'Oceanic', 'Ruins', 'Siesmic Activity', 'Low Temperatures', 'High Temperatures', 'Strong Winds', 'Volcanoes', '???'
 ];
 
 const SECTOR_NAMES_FR = [
-	'Atterrissage', 'Hydrocarbures', 'Oxygène', 'Insectes', 'Mankarog', 'Perdu', 'Prédateurs', 'Ruminants', 'Vie Intelligente', 'Cristalite', 'Désert', 'Épave', 'Forêt', 'Vergers', 'Grottes', 'Marais', 'Montagnes', 'Océan', 'Ruines', 'Sismique', 'Température basse', 'Température élevée', 'Vents forts', 'Volcan', '???'
+	'Atterrissage', 'Hydrocarbures', 'Oxygène', 'Insectes', 'Mankarog', 'Perdu', 'Prédateurs', 'Ruminants', 'Vie Intelligente', 'Cristallite', 'Désert', 'Épave', 'Forêt', 'Vergers', 'Grottes', 'Marais', 'Montagnes', 'Océan', 'Ruines', 'Sismique', 'Température basse', 'Température élevée', 'Vents forts', 'Volcan', '???'
 ];
 
 const SECTOR_NAMES_ES = [

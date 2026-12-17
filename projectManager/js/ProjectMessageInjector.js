@@ -5,7 +5,6 @@
 class ProjectMessageInjector {
 	constructor(options = {}) {
 		this._onImport = options.onImport || null;
-		this._projectNamesPromise = null;
 	}
 
 	processMessage(message) {
@@ -34,7 +33,7 @@ class ProjectMessageInjector {
 		button.addEventListener('click', async (e) => {
 			e.stopPropagation();
 			const projectNames = this._extractProjectNames(message);
-			const nameMap = await this._loadProjectNames();
+			const nameMap = await ProjectNameService.loadNameToInternalMap();
 			const internalNames = projectNames.map(name => nameMap.get(name));
 			if (internalNames.length === 3 && internalNames.every(Boolean)) {
 				this._onImport?.(internalNames);
@@ -57,27 +56,6 @@ class ProjectMessageInjector {
 		return [...message.querySelectorAll('.text strong')]
 			.map(element => element.textContent.trim())
 			.filter(text => !/\bV\d+\.\d{2}(?!\d)/i.test(text));
-	}
-
-	_loadProjectNames() {
-		if (!this._projectNamesPromise) {
-			this._projectNamesPromise = fetch(getResourceURL('projectManager/project_names.csv'))
-				.then(response => {
-					if (!response.ok) throw new Error(`Unable to load project names: ${response.status}`);
-					return response.text();
-				})
-				.then(csv => {
-					const nameMap = new Map();
-					csv.split(/\r?\n/).slice(1).forEach(line => {
-						const columns = [...line.matchAll(/"([^"]*)"/g)].map(match => match[1]);
-						if (columns.length !== 4) return;
-						const internalName = columns[0].toUpperCase();
-						columns.slice(1).forEach(name => nameMap.set(name.trim(), internalName));
-					});
-					return nameMap;
-				});
-		}
-		return this._projectNamesPromise;
 	}
 
 	_createButtonIcon() {
