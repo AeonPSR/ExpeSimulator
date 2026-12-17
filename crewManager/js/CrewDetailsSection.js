@@ -127,6 +127,15 @@ class CrewDetailsSection extends Component {
 		this._notifyPlayerChange();
 	}
 
+	applyMoraleBoost() {
+		Object.entries(this._playerByFilename).forEach(([filename, player]) => {
+			if (CrewCharacterState.isDead(player)) return;
+			player.morale = Math.min(20, player.morale + 3);
+			this._cardInstanceByFilename[filename]?.updateSlotValue('morale', player.morale);
+		});
+		this._notifyPlayerChange();
+	}
+
 	_renderControlsCard() {
 		const card = this.createElement('div', {
 			className: 'player-profile crew-controls-card',

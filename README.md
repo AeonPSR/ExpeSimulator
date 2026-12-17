@@ -17,7 +17,6 @@ Supports `https://emush.eternaltwin.org/game*` and `http://localhost/*`.
 Todo:
 - Counters for the projects (how many done, how many remaining, advices for MAJ...)
 - Exporter un résumé des projets
-- Boutton pour la remise de la comm
 - MAJ la version de compatibilité avec le jeu
 
 Done since last update:
@@ -25,3 +24,4 @@ Done since last update:
 - Removed the kitchen project (no longer in the game).
 - Fixed the planetary import failing on the Crystalite sector (wrong spelling in English/French).
 - Added an option to display projects' names
+- Boutton pour la remise de la comm

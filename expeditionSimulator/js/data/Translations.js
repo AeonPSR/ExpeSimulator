@@ -246,6 +246,10 @@ const Translations = {
 		'crewmanager.death.confirm':         'Register a death for all living crew members?',
 		'crewmanager.death.yes':             'Yes',
 		'crewmanager.death.no':              'No',
+		'crewmanager.morale_boost':           'Comm (+3 PMO)',
+		'crewmanager.morale_boost.confirm':   'Add 3 morale to all living crew members?',
+		'crewmanager.morale_boost.yes':       'Yes',
+		'crewmanager.morale_boost.no':        'No',
 
 		// Settings panel
 		'settings.title':                    'Settings',
@@ -553,6 +557,10 @@ const Translations = {
 		'crewmanager.death.confirm':         'Enregistrer une mort pour tous les membres d\'équipage vivants ?',
 		'crewmanager.death.yes':             'Oui',
 		'crewmanager.death.no':              'Non',
+		'crewmanager.morale_boost':           'Comm (+3 PMO)',
+		'crewmanager.morale_boost.confirm':   'Ajouter 3 PMO à tous les membres d\'équipage vivants ?',
+		'crewmanager.morale_boost.yes':       'Oui',
+		'crewmanager.morale_boost.no':        'Non',
 
 		// Settings panel
 		'settings.title':                    'Réglages',
@@ -860,6 +868,10 @@ const Translations = {
 		'crewmanager.death.confirm':         '¿Registrar una muerte para todos los tripulantes vivos?',
 		'crewmanager.death.yes':             'Sí',
 		'crewmanager.death.no':              'No',
+		'crewmanager.morale_boost':           'Com (+3 PMO)',
+		'crewmanager.morale_boost.confirm':   '¿Añadir 3 PMO a todos los tripulantes vivos?',
+		'crewmanager.morale_boost.yes':       'Sí',
+		'crewmanager.morale_boost.no':        'No',
 
 		// Settings panel
 		'settings.title':                    'Ajustes',
